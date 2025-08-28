@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Download Top Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c5aa0, #4a86e8);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo span {
+            color: #4a86e8;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .site-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .stars {
+            color: #FFD700;
+            margin-right: 8px;
+        }
+        
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #1a2a6c;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-container {
+            margin: 25px 0;
+        }
+        
+        .search-bar {
+            width: 100%;
+            max-width: 500px;
+            padding: 16px 25px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-bar:focus {
+            border-color: #4a86e8;
+            box-shadow: 0 0 15px rgba(74, 134, 232, 0.3);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4a86e8 0%, #1a2a6c 100%);
+            color: white;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(26, 42, 108, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(26, 42, 108, 0.4);
+            background: linear-gradient(135deg, #5691ff 0%, #223a8c 100%);
+        }
+        
+        .games-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .games-section h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 2.2rem;
+            color: #1a2a6c;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .game-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #4a86e8;
+        }
+        
+        .game-card h3 {
+            padding: 20px 15px 10px;
+            font-size: 1.3rem;
+            color: #1a2a6c;
+        }
+        
+        .game-info {
+            padding: 0 15px 15px;
+        }
+        
+        .downloads {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .rating {
+            color: #FFD700;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .game-button {
+            display: block;
+            background: #4a86e8;
+            color: white;
+            padding: 14px 0;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+        
+        .game-button:hover {
+            background: #3a75d9;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            text-align: center;
+            width: 200px;
+            margin: 20px;
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #4a86e8;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #1a2a6c;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .hero, .games-section {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .hero h2, .games-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-button {
+                padding: 14px 35px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Game<span>Hub🎮</span></div> 
+
+            <p class="tagline">𝔻𝕠𝕨𝕟𝕝𝕠𝕒𝕕 𝕒𝕟𝕕 𝕡𝕝𝕒𝕪 𝕥𝕙𝕖 𝕙𝕠𝕥𝕥𝕖𝕤𝕥 𝕞𝕠𝕓𝕚𝕝𝕖 𝕘𝕒𝕞𝕖𝕤 𝕗𝕠𝕣 𝕗𝕣𝕖𝕖
+</p>
+            <div class="site-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span>4.5/5 from 25K+ reviews</span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h2>𝐃𝐢𝐬𝐜𝐨𝐯𝐞𝐫 𝐘𝐨𝐮𝐫 𝐍𝐞𝐱𝐭 𝐅𝐚𝐯𝐨𝐫𝐢𝐭𝐞 𝐆𝐚𝐦𝐞</h2>
+            <p>Browse our 𝕡𝕒𝕘𝕖 of the most popular mobile games. All downloads are free, safe, and easy to install.</p>
+            
+            <div class="search-container">
+                <input type="text" placeholder="Search for your games..." class="search-bar">
+            </div>
+            
+            <a href="#" class="cta-button">Download Now</a>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Safe</h3>
+                    <p>Virus-free downloads</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Fast Downloads</h3>
+                    <p>Quick installation</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Latest Games</h3>
+                    <p>Always updated</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="games-section">
+            <h2>𝕃𝕚𝕤𝕥 𝕋𝕠𝕡 𝔾𝕒𝕞𝕖𝕤</h2>
+
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="https://i.ibb.co/1fRbhC4M/fff.png" alt="Roblox">
+                    <h3>Roblox</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/93pKMVFs/t-l-chargement-4.png" alt="Block Blast!">
+                    <h3>Block Blast</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/8WT6Sk4/a.png" alt="Subway Surfers">
+                    <h3>Subway Surfers</h3>
+                    <div class="game-info">
+                        <div class="downloads">1B+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.6
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/ZpfXvjMm/z.png" alt="Free Fire">
+                    <h3>Free Fire</h3>
+                    <div class="game-info">
+                        <div class="downloads">1B+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/xtsVVJc6/ee.jpg" alt="Free Fire Max">
+                    <h3>Free Fire Max</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.7
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/p6hwHSJZ/rr.jpg" alt="Candy Crush Saga">
+                    <h3>Candy Crush Saga</h3>
+                    <div class="game-info">
+                        <div class="downloads">1B+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.9
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/DDq5TcN5/tttt.jpg" alt="PUBG Mobile">
+                    <h3>PUBG Mobile</h3>
+                    <div class="game-info">
+                        <div class="downloads">1B+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.6
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/FtmWyM1/yyyyyy.jpg" alt="Call of Duty: Mobile">
+                    <h3>Call of Duty: Mobile</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/tpRH931z/uuuuuuuu.jpg" alt="Monopoly Go!">
+                    <h3>Monopoly Go</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/DDgLLLsF/iiiiiiiiii.jpg" alt="Honor of Kings">
+                    <h3>Honor of Kings</h3>
+                    <div class="game-info">
+                        <div class="downloads">200M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/4wcDFsR8/oooo.jpg" alt="Last War: Survival">
+                    <h3>Last War: Survival</h3>
+                    <div class="game-info">
+                        <div class="downloads">50M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            4.2
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/fYKqy9m4/pppppppp.jpg" alt="Whiteout Survival">
+                    <h3>Whiteout Survival</h3>
+                    <div class="game-info">
+                        <div class="downloads">10M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            3.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/DPxZ7Bwx/qqqqqq.jpg" alt="Royal Match">
+                    <h3>Royal Match</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.7
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/XPQzR4d/sss.jpg" alt="Ludo King">
+                    <h3>Ludo King</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/WvnGBZS7/dd.jpg" alt="Hole.io">
+                    <h3>Hole.io</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            4.1
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/ynXG2kJj/ffffffffffffffffffffff.jpg" alt="My Talking Tom 2">
+                    <h3>My Talking Tom 2</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.6
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/PZsZHnJf/ggg.jpg" alt="8 Ball Pool">
+                    <h3>8 Ball Pool</h3>
+                    <div class="game-info">
+                        <div class="downloads">1B+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/nNxVFJyr/hh.jpg" alt="Paper.io 2">
+                    <h3>Paper.io 2</h3>
+                    <div class="game-info">
+                        <div class="downloads">200M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/NgqVTN4G/kk.jpg" alt="Pizza Ready">
+                    <h3>Pizza Ready</h3>
+                    <div class="game-info">
+                        <div class="downloads">5M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                            3.7
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/939HWyjT/image.png" alt="EA Sports FC Mobile">
+                    <h3>EA Sports FC Mobile</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+
+                <!-- Newly Added Games -->
+                <div class="game-card">
+                    <img src="https://i.ibb.co/YBRpbbSQ/image.png" alt="Clash of Clans">
+                    <h3>Clash of Clans</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/C376Y7dh/X.jpg" alt="Clash Royale">
+                    <h3>Clash Royale</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.6
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/d4Hjy33P/cc.png" alt="CSR Racing 2">
+                    <h3>CSR Racing 2</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.7
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/9fgfkRS/vv.png" alt="Among Us">
+                    <h3>Among Us</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/Ngf6Lns3/bb.png" alt="Mobile Legends">
+                    <h3>Mobile Legends: Bang Bang</h3>
+                    <div class="game-info">
+                        <div class="downloads">500M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.7
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/hFHDr84B/nn.png" alt="Minecraft">
+                    <h3>Minecraft Pocket Edition</h3>
+                    <div class="game-info">
+                        <div class="downloads">200M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/dsh5jHmv/image.png" alt="Stumble Guys">
+                    <h3>Stumble Guys</h3>
+                    <div class="game-info">
+                        <div class="downloads">200M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/BVY1ZXrq/image.png" alt="Asphalt 9">
+                    <h3>Asphalt 9: Legends</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.7
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/YBN3F1Sk/image.png" alt="Angry Birds 2">
+                    <h3>Angry Birds 2</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/JFvpxDg1/image.png" alt="Hill Climb Racing 2">
+                    <h3>Hill Climb Racing 2</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.6
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/tTdtBdL2/image.png" alt="Real Racing 3">
+                    <h3>Real Racing 3</h3>
+                    <div class="game-info">
+                        <div class="downloads">200M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/8n5tKKYs/image.png" alt="Rise of Kingdoms">
+                    <h3>Rise of Kingdoms</h3>
+                    <div class="game-info">
+                        <div class="downloads">50M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.7
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/rK7FXsNP/image.png" alt="Traffic Rider">
+                    <h3>Traffic Rider</h3>
+                    <div class="game-info">
+                        <div class="downloads">100M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            4.0
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/PZVp0nBD/image.png" alt="Dragon City">
+                    <h3>Dragon City</h3>
+                    <div class="game-info">
+                        <div class="downloads">114M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                    </div>
+                
+                <div class="game-card">
+                    <img src="https://i.ibb.co/xqYWQRFR/aaaaa.png" alt="Dragon City">
+                    <h3>Batel Prime</h3>
+                    <div class="game-info">
+                        <div class="downloads">108M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                <div class="game-card">
+                    <img src="https://i.ibb.co/1jgcXVX/zzzz.png" alt="Dragon City">
+                    <h3>Arena Breakout</h3>
+                    <div class="game-info">
+                        <div class="downloads">110M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                <div class="game-card">
+                    <img src="https://i.ibb.co/8LsGQmBG/eeeee.png" alt="Dragon City">
+                    <h3>Solo Leveling</h3>
+                    <div class="game-info">
+                        <div class="downloads">150M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                <div class="game-card">
+                    <img src="https://i.ibb.co/35RLJkbS/rrr.png" alt="Dragon City">
+                    <h3>Honkai Star Rail</h3>
+                    <div class="game-info">
+                        <div class="downloads">115M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                <div class="game-card">
+                    <img src="https://i.ibb.co/7xMqTXyd/tttttt.png" alt="Dragon City">
+                    <h3>Legend</h3>
+                    <div class="game-info">
+                        <div class="downloads">120M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+                <div class="game-card">
+                    <img src="https://i.ibb.co/1tMDTRPn/ua.png" alt="Dragon City">
+                    <h3>Death Park</h3>
+                    <div class="game-info">
+                        <div class="downloads">110M+ downloads</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.5
+                        </div>
+                    </div>
+                    <a href="#" class="game-button">Download Now</a>
+                </div>
+               
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">Games</a>
+                <a href="#">Categories</a>
+                <a href="#">Support</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+           </div>
+            <p>&copy; 2024 GameHub. All rights reserved.</p> 
+                    
+              <a href="#">❈ 𝕖𝕟𝕛𝕠𝕪 𝕨𝕚𝕥𝕙 𝕦𝕤 ❈ 
+            
+</a>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript for the search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchBar = document.querySelector('.search-bar');
+            
+            searchBar.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    alert('Searching for: ' + searchBar.value);
+                    searchBar.value = '';
+                }
+            });
+            
+            // Add hover effects to game cards
+            const gameCards = document.querySelectorAll('.game-card');
+            gameCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                    this.style.boxShadow = '0 12px 25px rgba(0, 0, 0, 0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 8px 20px rgba(0, 0, 0, 0.1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
